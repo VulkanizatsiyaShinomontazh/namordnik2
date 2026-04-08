@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище namordnikModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="products_import">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="product_name" Type="nvarchar" MaxLength="255" />
+          <Property Name="article" Type="nvarchar" MaxLength="50" />
+          <Property Name="min_cost" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="image_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="product_type" Type="nvarchar" MaxLength="100" />
+          <Property Name="person_count" Type="int" />
+          <Property Name="workshop_number" Type="int" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="Хранилище namordnikModelContainer">
+          <EntitySet Name="products_import" EntityType="Self.products_import" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="namordnikModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="products_import">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="product_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="article" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="min_cost" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="image_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="product_type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="person_count" Type="Int32" />
+          <Property Name="workshop_number" Type="Int32" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityContainer Name="namordnikEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="products_import" EntityType="Self.products_import" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище namordnikModelContainer" CdmEntityContainer="namordnikEntities">
+          <EntitySetMapping Name="products_import">
+            <EntityTypeMapping TypeName="namordnikModel.products_import">
+              <MappingFragment StoreEntitySet="products_import">
+                <ScalarProperty Name="product_name" ColumnName="product_name" />
+                <ScalarProperty Name="article" ColumnName="article" />
+                <ScalarProperty Name="min_cost" ColumnName="min_cost" />
+                <ScalarProperty Name="image_name" ColumnName="image_name" />
+                <ScalarProperty Name="product_type" ColumnName="product_type" />
+                <ScalarProperty Name="person_count" ColumnName="person_count" />
+                <ScalarProperty Name="workshop_number" ColumnName="workshop_number" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
