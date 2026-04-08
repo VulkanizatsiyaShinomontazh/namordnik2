@@ -6,7 +6,37 @@
         xmlns:local="clr-namespace:namordnik2"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+    <WrapPanel>
+        <Grid Width="800" Height="71">
+            <Grid Width="370" Height="40" HorizontalAlignment="Left" Margin="10,0,0,0">
+                <TextBox x:Name="Input" VerticalContentAlignment="Center"/>
+                <TextBlock IsHitTestVisible="False" FontSize="16"
+               Text="Введите для поиска" 
+               VerticalAlignment="Center" 
+               HorizontalAlignment="Left" 
+               Margin="10,0,0,0" 
+               Foreground="Gray">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <!-- Показываем подсказку, только если в TextBox пусто -->
+                                <DataTrigger Binding="{Binding Text, ElementName=Input}" Value="">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+            <ComboBox x:Name="Filter" SelectedIndex="0" Margin="407,16,209,15" BorderBrush="Black" BorderThickness="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <ComboBoxItem Content="Сортировка" />
+                <ComboBoxItem Content="По наименованию товара" />
+                <ComboBoxItem Content="По стоимости товара" />
+            </ComboBox>
+            <ComboBox x:Name="Sort" SelectedIndex="0" Margin="605,16,18,15" BorderBrush="Black" BorderThickness="1" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <ComboBoxItem Content="Фильтрация" />
+            </ComboBox>
+        </Grid>
+    </WrapPanel>
 </Window>
